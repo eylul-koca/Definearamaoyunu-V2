@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>☠ Korsan Define Arama Oyunu</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+</head>
+<body>
+
+  <!-- İSİM EKRANI -->
+  <div id="isim-ekrani" class="ekran aktif">
+    <div class="deniz-arkaplan"></div>
+    <div class="isim-kutu">
+      <div class="skull-icon">☠</div>
+      <h1 class="oyun-baslik">KORSAN DEFİNE<br><span>ARAMA OYUNU</span></h1>
+      <p class="alt-baslik">Sandıkları aç, hazineleri topla!</p>
+      <label for="isim-input">Kaptan Adınızı Girin:</label>
+      <div class="input-sarici">
+        <input type="text" id="isim-input" maxlength="14" placeholder="Adınız..." autocomplete="off" />
+      </div>
+      <button id="baslat-btn" onclick="oyunuBaslat()">⚓ OYUNU BAŞLAT</button>
+    </div>
+  </div>
+
+  <!-- OYUN EKRANI -->
+  <div id="oyun-ekrani" class="ekran">
+    <div class="deniz-arkaplan"></div>
+
+    <header>
+      <div class="baslik-sol">☠</div>
+      <div class="baslik-orta">
+        <h2>KORSAN DEFİNE ARAMA OYUNU</h2>
+        <p>Sandıkları aç, hazineleri topla — 5 hazine bul ve bölümü tamamla!</p>
+      </div>
+      <div class="baslik-sag">☠</div>
+    </header>
+
+    <main>
+      <!-- HARİTA -->
+      <section class="harita-bolumu">
+        <canvas id="oyun-canvas" width="560" height="560"></canvas>
+      </section>
+
+      <!-- BİLGİ PANELİ -->
+      <aside class="bilgi-panel">
+        <div class="panel-baslik">⚓ KORSAN BİLGİLERİ</div>
+
+        <div class="stat-blok">
+          <div class="stat-satir">
+            <span class="stat-etiket">Kaptan:</span>
+            <span id="p-isim" class="stat-deger">—</span>
+          </div>
+          <div class="stat-satir">
+            <span class="stat-etiket">❤ Can:</span>
+            <span id="p-can" class="stat-deger">100</span>
+          </div>
+          <div class="can-bar-arka">
+            <div id="can-bar" class="can-bar" style="width:100%"></div>
+          </div>
+          <div class="stat-satir" style="margin-top:10px">
+            <span class="stat-etiket">💰 Altın:</span>
+            <span id="p-altin" class="stat-deger altin">0</span>
+          </div>
+          <div class="stat-satir">
+            <span class="stat-etiket">🏆 Hazine:</span>
+            <span id="p-hazine" class="stat-deger mavi">0 / 5</span>
+          </div>
+          <div class="hazine-bar-arka">
+            <div id="hazine-bar" class="hazine-bar" style="width:0%"></div>
+          </div>
+        </div>
+
+        <div class="ayrac"></div>
+
+        <div class="ganimetler-baslik">— GANİMET —</div>
+        <ul id="envanter-liste" class="envanter"></ul>
+
+        <div class="ayrac"></div>
+
+        <div id="mesaj-kutu" class="mesaj">Hazine seni bekliyor, Kaptan!</div>
+
+        <div class="kontroller">
+          <div class="kontrol-satir">🎮 Ok Tuşları: Hareket</div>
+          <div class="kontrol-satir">SPACE: Sandık Aç</div>
+          <div class="kontrol-satir">ESC: Çıkış</div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- SANDIK AÇMA MODALİ -->
+  <div id="sandik-modal" class="modal gizli">
+    <div id="modal-icerik" class="modal-icerik">
+      <div id="modal-ikon" class="modal-ikon">📦</div>
+      <div id="modal-baslik" class="modal-baslik"></div>
+      <div id="modal-bilgi" class="modal-bilgi"></div>
+      <div id="modal-alttxt" class="modal-alttxt"></div>
+      <button class="modal-btn" onclick="modalKapat()">[ SPACE ] Devam Et</button>
+    </div>
+  </div>
+
+  <!-- OYUN SONU MODALİ -->
+  <div id="sonuc-modal" class="modal gizli">
+    <div id="sonuc-icerik" class="modal-icerik sonuc-icerik">
+      <div id="sonuc-ikon" class="sonuc-ikon"></div>
+      <div id="sonuc-baslik" class="sonuc-baslik"></div>
+      <div id="sonuc-alt" class="sonuc-alt"></div>
+      <div id="sonuc-altin" class="sonuc-altin"></div>
+      <div class="sonuc-butonlar">
+        <button onclick="tekrarOyna()">[ R ] Tekrar Oyna</button>
+        <button onclick="anaMenuye()">[ ESC ] Ana Menü</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/ayarlar.js"></script>
+  <script src="js/siniflar.js"></script>
+  <script src="js/cizim.js"></script>
+  <script src="js/fonksiyonlar.js"></script>
+  <script src="js/baslat.js"></script>
+</body>
+</html>
